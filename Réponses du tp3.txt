@@ -1,0 +1,53 @@
+Q1 — Rôle de BrowserRouter
+Réponse :
+BrowserRouter permet de gérer la navigation dans une application React en utilisant l’URL du navigateur sans recharger la page.
+
+Q2 — Différence entre <Routes> et <Route>
+Réponse :
+<Routes>    : conteneur qui regroupe toutes les routes
+<Route>     : définit une route spécifique (path + composant)
+
+Q3 — Rôle de useNavigate()
+Réponse :
+useNavigate() permet de naviguer vers une autre page de manière programmée (ex : après login).
+
+Q4 — Rôle de ProtectedRoute
+Réponse :
+ProtectedRoute permet de protéger certaines pages (comme /dashboard) en vérifiant si l’utilisateur est connecté. Sinon, il redirige vers /login.
+
+Q5 — Différence entre <Link> et <NavLink>
+Réponse :
+<Link>      : permet de naviguer vers une autre page
+<NavLink>   : fait la même chose mais ajoute automatiquement une classe quand le lien est actif
+On utilise NavLink pour mettre en évidence la page actuelle (ex : projet sélectionné).
+
+Q6 — Différence entre POST et PUT
+Réponse :
+POST :
+Sert à créer une nouvelle ressource
+Exemple : créer un projet
+Le formulaire est vide
+
+PUT :
+Sert à modifier une ressource existante
+Exemple : renommer un projet
+Le formulaire est pré-rempli
+
+ProjectForm est réutilisable grâce à :
+initialName
+initialColor
+submitLabel
+
+Q7 — Que se passe-t-il si le serveur est arrêté ?
+Réponse :
+Si json-server est arrêté, les requêtes échouent et un message d’erreur s’affiche grâce au catch.
+
+Q8 — Différence entre Axios et fetch
+Réponse :
+fetch :
+ne déclenche pas automatiquement une erreur pour 404 ou 500
+il faut vérifier manuellement response.ok
+
+Axios :
+déclenche automatiquement une erreur dans catch pour 4xx/5xx
+plus simple à gérer
