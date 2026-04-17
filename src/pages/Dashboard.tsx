@@ -1,3 +1,4 @@
+import DOMPurify from 'dompurify';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useAuth } from '../features/auth/AuthContext';
@@ -30,6 +31,8 @@ export default function Dashboard() {
 
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+
+  const dangerousName = '<img src=x onerror=alert("HACK")>';
 
   useEffect(() => {
     async function fetchData() {
@@ -155,6 +158,8 @@ export default function Dashboard() {
               />
             )}
           </div>
+
+          <p dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(dangerousName) }} />
 
           {error && <div className={styles.error}>{error}</div>}
 

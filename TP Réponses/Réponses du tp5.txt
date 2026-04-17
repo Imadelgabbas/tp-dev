@@ -1,0 +1,23 @@
+Question 1 : 
+Le script ne s’exécute pas.
+React protège automatiquement contre XSS.
+Le HTML est affiché comme texte.
+
+Question 2 :
+Le script s’exécute.
+dangerouslySetInnerHTML désactive la sécurité.
+C’est dangereux avec les données utilisateur.
+
+Question 3 :
+Oui, dans Network on voit le header Authorization: Bearer ...
+Cela signifie que le token est envoyé automatiquement avec Axios.
+
+Question 4 :
+On préfère stocker le token dans le state React et pas dans localStorage,
+car localStorage est accessible aux scripts JavaScript en cas d’attaque XSS.
+Le state React est plus sûr.
+
+Question 5: 
+On utilise DOMPurify pour nettoyer le contenu HTML.
+Cela empêche les attaques XSS.
+Le code dangereux n’est plus exécuté.
